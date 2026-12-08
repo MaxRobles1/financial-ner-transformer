@@ -3,8 +3,8 @@
 Produces per-head attention maps for 5 test sentences (3 fully correct, 2 with errors), the
 head profile table, the TASA -> '%' measurement and the erasure test.
 
-Outputs: reports/attention_results.json, reports/figures/attention_*.png,
-reports/figures/head_profile.png
+Outputs: reports/attention_results.json and reports/figures/head_profile.png (public, no
+corpus text); reports/private/ holds the per-sentence maps, which show sentence tokens.
 Usage: uv run python scripts/attention_analysis.py
 """
 
@@ -32,6 +32,7 @@ from finner.train import Tagger
 
 ROOT = Path(__file__).resolve().parents[1]
 FIG = ROOT / "reports" / "figures"
+PRIVATE = ROOT / "reports" / "private"
 
 
 def pick_sentences(test, predictions, max_tokens: int = 28):
@@ -97,13 +98,15 @@ def main() -> None:
     predictions = results["predictions"]["own"]
     tagger = Tagger.load(ROOT / "models" / "own")
     FIG.mkdir(parents=True, exist_ok=True)
+    (PRIVATE / "figures").mkdir(parents=True, exist_ok=True)
 
     correct, wrong = pick_sentences(test, predictions)
     chosen = []
     for i, sentence in enumerate(correct + wrong, start=1):
         status = "correct" if sentence in correct else "with errors"
-        plot_maps(tagger, sentence, f"Test sentence {i} ({status})", FIG / f"attention_{i}.png")
-        chosen.append({"figure": f"attention_{i}.png", "status": status, "text": sentence.text})
+        path = PRIVATE / "figures" / f"attention_{i}.png"
+        plot_maps(tagger, sentence, f"Test sentence {i} ({status})", path)
+        chosen.append({"figure": path.name, "status": status, "text": sentence.text})
 
     profile = head_profile(tagger, test)
     plot_profile(np.array(profile["profile"]), FIG / "head_profile.png")
@@ -113,8 +116,13 @@ def main() -> None:
         "tasa_to_percent": tasa_to_percent(tagger, test),
         "erasure": erasure_test(tagger, test),
     }
+    (PRIVATE / "attention_maps.json").write_text(
+        json.dumps(chosen, indent=2, ensure_ascii=False) + "\n"
+    )
+    public = {k: v for k, v in payload.items() if k != "maps"}
+    public["maps"] = [{"figure": m["figure"], "status": m["status"]} for m in chosen]
     (ROOT / "reports" / "attention_results.json").write_text(
-        json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
+        json.dumps(public, indent=2, ensure_ascii=False) + "\n"
     )
     print(json.dumps({k: payload[k] for k in ("tasa_to_percent", "erasure")}, indent=2))
 

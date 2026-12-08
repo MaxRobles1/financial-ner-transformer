@@ -6,8 +6,8 @@ documents and early-stop / choose C on the same inner validation split. The test
 opened here and only here: the script refuses to overwrite existing test results unless
 --force is given, so the reported numbers are the first and only look at the test data.
 
-Outputs: models/own/, models/beto_probe/, reports/test_results.json, reports/test_table.md,
-reports/test_errors.md
+Outputs: models/own/, models/beto_probe/, reports/test_results.json, reports/test_table.md
+(public, no corpus text) and reports/private/test_errors.md (examples quoting sentences)
 Usage: uv run python scripts/final_eval.py [--config NAME] [--force]
 """
 
@@ -114,7 +114,16 @@ def main() -> None:
             "beto": beto_pred,
         },
     }
-    out_json.write_text(json.dumps(results, indent=2, ensure_ascii=False) + "\n")
+    private = ROOT / "reports" / "private"
+    private.mkdir(parents=True, exist_ok=True)
+    (private / "test_errors.json").write_text(
+        json.dumps({m: results[m]["errors"] for m in ("own", "beto")}, indent=2, ensure_ascii=False)
+        + "\n"
+    )
+    public = json.loads(json.dumps(results))
+    for model in ("own", "beto"):
+        public[model]["errors"] = {"counts": results[model]["errors"]["counts"]}
+    out_json.write_text(json.dumps(public, indent=2, ensure_ascii=False) + "\n")
 
     rows = [
         "| Entity | Support | Rules F1 | Mini-Transformer F1 | BETO + LR F1 | BETO - own |",
@@ -148,7 +157,7 @@ def main() -> None:
                 lines.append(f"- gold: {ex['gold']} | predicted: {ex['predicted']}")
                 lines.append(f"  > {ex['sentence']}")
             lines.append("")
-    (ROOT / "reports" / "test_errors.md").write_text("\n".join(lines) + "\n")
+    (private / "test_errors.md").write_text("\n".join(lines) + "\n")
     print("\n".join(rows))
 
 

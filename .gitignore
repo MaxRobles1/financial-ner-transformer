@@ -23,6 +23,9 @@ data/cache/*
 !data/annotated/.gitkeep
 !data/cache/.gitkeep
 
+# Outputs that quote corpus sentences (error examples, attention maps) stay private
+reports/private/
+
 # Course material and slides are not published
 *.pdf
 *.pptx
