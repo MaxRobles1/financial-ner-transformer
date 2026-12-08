@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Corpus texts stay private: the source articles are copyrighted.
+# Only aggregate statistics (data/manifest.json) are published.
+data/raw/*
+data/annotated/*
+data/cache/*
+!data/raw/.gitkeep
+!data/annotated/.gitkeep
+!data/cache/.gitkeep
+
+# Course material and slides are not published
+*.pdf
+*.pptx
+*.docx
+*.doc
+
+# Editors / OS
+.DS_Store
+.vscode/
+.idea/
+.claude/
+*.log
