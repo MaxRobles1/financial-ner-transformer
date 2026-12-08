@@ -1,0 +1,9 @@
+# Each experiment changes one thing against `base` (the Clase 10 sizes: d=32, 2 heads,
+# 2 layers, d_ff=64; BPE with 1,000 subtokens; Option B). Keys are ModelConfig fields.
+base: {}
+bigger: {d_model: 64, n_heads: 4, n_layers: 4, d_ff: 128}
+no_pe: {use_pe: false}
+vocab_word: {tokenizer: word, vocab_size: 100000}
+vocab_bpe500: {vocab_size: 500}
+vocab_bpe2000: {vocab_size: 2000}
+option_a: {label_scheme: A}
