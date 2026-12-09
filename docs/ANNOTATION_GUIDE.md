@@ -39,5 +39,7 @@ elsewhere.
 
 ## Limitation
 
-A single annotator labeled the corpus, so inter-annotator agreement (kappa) could not be
-measured. The automatic consistency checks above are the substitute.
+Sentences were pre-annotated with ChatGPT following this guide and reviewed by a single
+annotator (one document was annotated by hand), so inter-annotator agreement (kappa)
+could not be measured. The automatic consistency checks above are the substitute;
+`scripts/validate_data.py` also rejects any change to the words of the source text.

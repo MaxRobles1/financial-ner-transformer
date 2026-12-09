@@ -7,7 +7,7 @@ mini-Transformer trained from scratch is compared with frozen BETO features plus
 regression on the same Spanish financial NER task. — The comparison isolates
 pre-training: same data, same labels, same evaluation.
 
-**D-002 · Data sources.** 28 real documents published in 2022-2026: press releases from
+**D-002 · Data sources.** 34 real documents published in 2022-2026 (407 sentences): press releases from
 Hacienda (SHCP) and the CNBV on gob.mx, and financial news from El Financiero, Expansión and
 Forbes México. — The mix gives every entity type: releases are dense in MONTO, TASA, PLAZO
 and INSTR; the press adds variety of ENTIDAD. Template or generated sentences were ruled
@@ -47,7 +47,11 @@ mask (the lab used a fixed length of 8); vocabulary built from training text onl
 `<unk>` token (the lab built it from train and test); dropout 0.1; Adam with learning rate
 5e-3, at least 25 and at most 100 epochs, patience 10, gradient clipping at 1.0. — With
 lr 1e-3 the model underfitted: about 16 updates per epoch are not enough. The rate was
-checked on a pilot run with automatically labeled data, before any real result.
+checked on a pilot run with automatically labeled data, before any real result. On the
+real data (one development fold, test untouched) the picture is the same in a different
+form: lr 1e-3 without early stopping memorizes the training sentences (training F1 0.97)
+and generalizes worse (0.28) than lr 5e-3 with early stopping (about 0.39): the limit is
+the amount of data, not the optimizer.
 
 **D-008 · Tokenizer.** BPE trained with Hugging Face `tokenizers` on the training split only
 (1,000 subtokens by default). Option B by default: only the first subtoken of a word carries
@@ -70,3 +74,18 @@ drop in the probability of the correct label.
 on every push; small commits made as the work was done. No Docker, API or experiment
 tracking server: the deliverable is a command-line tool, and every result is a JSON file
 in `reports/`.
+
+**D-013 · Annotation process and corpus size.** The sentences were pre-annotated with
+ChatGPT following `docs/ANNOTATION_GUIDE.md` and reviewed by the author file by file; one
+document was annotated by hand. Doubtful cases were decided by the author and recorded
+as criteria (25, listed in `data/manifest.json`). The corpus was extended from 328 to 407
+sentences with seven more documents before the test set was opened. — Annotating 400
+sentences entirely by hand did not fit the schedule. Pre-annotation followed by review is
+common practice; the cost is that some tool errors may remain and that labels may lean
+toward the guide's surface patterns, which favors the rule baseline (see the README
+limitations).
+
+**D-014 · Final configuration.** The configuration with the best cross-validation micro
+F1 among the mini-Transformer experiments (`bigger`) is the one trained on all
+development documents and evaluated on the test set; BETO's C is chosen on the same
+inner validation split. — Choosing on the test set would make its score optimistic.
