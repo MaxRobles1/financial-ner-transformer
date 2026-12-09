@@ -96,7 +96,11 @@ def main() -> None:
     raw_dir, ann_dir = ROOT / "data" / "raw", ROOT / "data" / "annotated"
     raw_dir.mkdir(parents=True, exist_ok=True)
     ann_dir.mkdir(parents=True, exist_ok=True)
-    seen: set[str] = set()
+    seen: set[str] = set()  # sentences already collected, so no sentence is in two documents
+    for path in ann_dir.glob("*.txt"):
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line.strip() and not line.startswith("#"):
+                seen.add(re.sub(r"\[([^\[\]|]+)\|[A-Z]*\]", r"\1", line).strip().lower())
     total = 0
     with (ROOT / "data" / "sources.csv").open(encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
