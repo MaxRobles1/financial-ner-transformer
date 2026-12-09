@@ -51,6 +51,12 @@ def beto_pair():
     return encoder, probe
 
 
+def load_models(models: tuple[str, ...]) -> None:
+    """Load the given models now, so the first answer does not wait for them."""
+    for model in models:
+        own_tagger() if model == "own" else beto_pair()
+
+
 def predict_own(word_lists: list[list[str]]) -> list[list[str]]:
     return own_tagger().predict(word_lists)
 
@@ -60,8 +66,13 @@ def predict_beto(word_lists: list[list[str]]) -> list[list[str]]:
     return probe.predict(encoder.features(word_lists))
 
 
+def split_text(text: str) -> list[str]:
+    """Sentences of a text; entity offsets returned by `extract` are relative to these."""
+    return [s for paragraph in text.split("\n\n") for s in split_sentences(paragraph)]
+
+
 def extract(text: str, model: str) -> list[dict[str, object]]:
-    sentences = [s for paragraph in text.split("\n\n") for s in split_sentences(paragraph)]
+    sentences = split_text(text)
     tokens = [pretokenize(s) for s in sentences]
     word_lists = [[t.text for t in toks] for toks in tokens]
     keep = [i for i, words in enumerate(word_lists) if words]
@@ -99,8 +110,7 @@ def report(text: str, models: tuple[str, ...], as_json: bool) -> None:
 
 
 def interactive(models: tuple[str, ...], as_json: bool) -> None:
-    for model in models:  # load before the first prompt so every answer is immediate
-        own_tagger() if model == "own" else beto_pair()
+    load_models(models)
     print(f"Models ready: {', '.join(NAMES[m] for m in models)}.")
     print("Type or paste a sentence and press Enter. Ctrl-D or Ctrl-C to quit.\n")
     while True:

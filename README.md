@@ -94,6 +94,18 @@ type, text and sentence number. It reads BETO from the local Hugging Face cache,
 demo needs no network. The first time, download BETO once with
 `HF_HUB_OFFLINE=0 uv run python inference.py noticia.txt --model beto`.
 
+### Local web page
+
+```bash
+uv run python web_demo.py              # both models; opens http://127.0.0.1:8000
+uv run python web_demo.py --model own  # from-scratch model only, no BETO needed
+```
+
+A single page to paste text and see the entities of both models highlighted side by
+side, with a table per model. It uses the standard library HTTP server and the same
+`extract` function as the CLI, so both always agree; it listens on 127.0.0.1 only.
+The page itself is [web/index.html](web/index.html).
+
 ## Data
 
 34 Spanish documents published between 2022 and 2026: 407 sentences, 12,802 words and
@@ -280,6 +292,7 @@ models/            trained mini-Transformer and BETO probe used by inference.py
 reports/           cross-validation and test results, figures (no corpus text)
 tests/             unit tests on invented sentences
 inference.py       command-line tool
+web_demo.py, web/  local web page (standard library server) over the same functions
 ```
 
 ## Reproducing with your own corpus

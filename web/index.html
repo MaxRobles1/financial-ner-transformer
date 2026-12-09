@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Financial NER · live demo</title>
+<style>
+  :root {
+    --ink: #1f2a27; --muted: #5d6b67; --line: #d9e0dd; --paper: #f6f8f7; --dark: #0e3b2e;
+    --own: #c2410c; --beto: #1b7f79;
+    --ENTIDAD: #1d4ed8; --ENTIDAD-bg: #dbeafe; --INSTR: #6d28d9; --INSTR-bg: #ede9fe;
+    --MONTO: #15803d; --MONTO-bg: #dcfce7; --TASA: #b45309; --TASA-bg: #fef3c7;
+    --PLAZO: #be185d; --PLAZO-bg: #fce7f3;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 18px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+         color: var(--ink); background: var(--paper); }
+  header { background: var(--dark); color: #fff; padding: 18px 32px; }
+  header h1 { margin: 0; font-size: 24px; font-weight: 650; }
+  header p { margin: 4px 0 0; color: #c9d8d2; font-size: 15px; }
+  main { max-width: 1280px; margin: 0 auto; padding: 24px 32px 48px; }
+  textarea { width: 100%; min-height: 110px; padding: 14px 16px; font: inherit;
+             border: 1px solid var(--line); border-radius: 10px; background: #fff; resize: vertical; }
+  textarea:focus { outline: 2px solid var(--beto); border-color: transparent; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0 8px; }
+  button, select { font: inherit; font-size: 16px; border-radius: 8px; padding: 8px 14px;
+                   border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
+  button.primary { background: var(--dark); border-color: var(--dark); color: #fff; font-weight: 600; }
+  button.primary:disabled { opacity: .6; cursor: wait; }
+  .examples { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--muted);
+              font-size: 15px; }
+  .examples button { font-size: 14px; padding: 4px 10px; color: var(--muted); }
+  .hint { color: var(--muted); font-size: 14px; margin-left: auto; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; margin: 18px 0 6px; font-size: 14px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+  .error { color: #b91c1c; margin: 12px 0; }
+  .results { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 20px;
+             margin-top: 12px; }
+  .panel { background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .panel h2 { margin: 0; padding: 12px 18px; font-size: 18px; color: #fff; display: flex;
+              justify-content: space-between; align-items: baseline; gap: 12px; }
+  .panel h2 small { font-weight: 400; font-size: 14px; opacity: .9; }
+  .panel.own h2 { background: var(--own); } .panel.beto h2 { background: var(--beto); }
+  .text { padding: 14px 18px 4px; font-size: 20px; line-height: 2.1; }
+  .text p { margin: 0 0 10px; }
+  mark { border-radius: 5px; padding: 2px 4px; color: inherit; box-decoration-break: clone;
+         -webkit-box-decoration-break: clone; }
+  mark sup { font-size: 11px; font-weight: 700; letter-spacing: .03em; margin-left: 4px;
+             vertical-align: 2px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: 6px 18px; border-top: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; background: var(--paper); }
+  td.type { font-weight: 700; font-size: 13px; letter-spacing: .03em; }
+  .empty { padding: 10px 18px 16px; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Financial NER · live demo</h1>
+  <p>ENTIDAD · INSTR · MONTO · TASA · PLAZO — mini-Transformer trained from scratch vs. frozen BETO</p>
+</header>
+<main>
+  <textarea id="text" placeholder="Type or paste Spanish financial text…" autofocus></textarea>
+  <div class="controls">
+    <button class="primary" id="run">Tag text</button>
+    <select id="model" aria-label="Model"></select>
+    <span class="hint">Ctrl/⌘ + Enter</span>
+  </div>
+  <div class="examples" id="examples">Examples:</div>
+  <div class="legend" id="legend"></div>
+  <div class="error" id="error" role="alert"></div>
+  <div class="results" id="results"></div>
+</main>
+<script>
+const MODELS = __MODELS__;
+const TYPES = ["ENTIDAD", "INSTR", "MONTO", "TASA", "PLAZO"];
+const EXAMPLES = [
+  "Banxico recortó la tasa objetivo en 25 puntos base, a 7.25%.",
+  "La Secretaría de Hacienda colocó 15 mil millones de pesos en Cetes a 28 días.",
+  "La CNBV multó a Banorte con 3 millones de pesos.",
+];
+const $ = (id) => document.getElementById(id);
+const el = (tag, props = {}, ...children) => {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children);
+  return node;
+};
+
+const select = $("model");
+if (MODELS.length > 1) select.append(el("option", { value: "both", textContent: "Both models" }));
+for (const m of MODELS) select.append(el("option", { value: m.id, textContent: m.name }));
+for (const t of TYPES) {
+  const swatch = el("i");
+  swatch.style.background = `var(--${t})`;
+  $("legend").append(el("span", {}, swatch, t));
+}
+for (const example of EXAMPLES) {
+  const b = el("button", { type: "button", textContent: example.slice(0, 42) + "…", title: example });
+  b.onclick = () => { $("text").value = example; run(); };
+  $("examples").append(b);
+}
+
+function highlighted(sentence, entities) {
+  const p = el("p");
+  let cursor = 0;
+  for (const e of [...entities].sort((a, b) => a.start - b.start)) {
+    if (e.start < cursor) continue;
+    p.append(sentence.slice(cursor, e.start));
+    const mark = el("mark", { title: e.type }, sentence.slice(e.start, e.end), el("sup", { textContent: e.type }));
+    mark.style.background = `var(--${e.type}-bg)`;
+    mark.lastChild.style.color = `var(--${e.type})`;
+    p.append(mark);
+    cursor = e.end;
+  }
+  p.append(sentence.slice(cursor));
+  return p;
+}
+
+function panel(model, sentences, entities, ms) {
+  const box = el("section", { className: `panel ${model.id}` });
+  box.append(el("h2", {}, model.name, el("small", { textContent: `${entities.length} entities · ${ms} ms` })));
+  const text = el("div", { className: "text" });
+  sentences.forEach((s, i) => text.append(highlighted(s, entities.filter((e) => e.sentence === i + 1))));
+  box.append(text);
+  if (!entities.length) {
+    box.append(el("div", { className: "empty", textContent: "No entities found." }));
+    return box;
+  }
+  const table = el("table", {}, el("tr", {}, el("th", { textContent: "Type" }), el("th", { textContent: "Text" }), el("th", { textContent: "Sentence" })));
+  for (const e of entities) {
+    const type = el("td", { className: "type", textContent: e.type });
+    type.style.color = `var(--${e.type})`;
+    table.append(el("tr", {}, type, el("td", { textContent: e.text }), el("td", { textContent: e.sentence })));
+  }
+  box.append(table);
+  return box;
+}
+
+async function run() {
+  const text = $("text").value.trim();
+  if (!text) return;
+  $("run").disabled = true;
+  $("error").textContent = "";
+  try {
+    const response = await fetch("/api/tag", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text, model: select.value }),
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || response.statusText);
+    $("results").replaceChildren(
+      ...MODELS.filter((m) => m.id in data.results)
+        .map((m) => panel(m, data.sentences, data.results[m.id], data.ms[m.id])));
+  } catch (err) {
+    $("error").textContent = `Error: ${err.message}`;
+  } finally {
+    $("run").disabled = false;
+  }
+}
+
+$("run").onclick = run;
+$("text").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) run();
+});
+const preset = new URLSearchParams(location.search).get("text");
+if (preset) { $("text").value = preset; run(); }
+</script>
+</body>
+</html>
