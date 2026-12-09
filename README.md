@@ -119,8 +119,8 @@ demo needs no network. The first time, download BETO once with
   ignored `reports/private/`.
 - **Annotation.** Five types in the BIO scheme, following
   [docs/ANNOTATION_GUIDE.md](docs/ANNOTATION_GUIDE.md). The sentences were pre-annotated
-  with ChatGPT following that guide and reviewed by the author file by file; one
-  document was annotated by hand. `scripts/validate_data.py` rejects malformed markup,
+  with ChatGPT following that guide and reviewed by the author file by file.
+  `scripts/validate_data.py` rejects malformed markup,
   spans that cut a word and any change to the source text, and warns about
   inconsistent labels. The 25 decisions on doubtful cases are listed in the manifest.
 - **Splits.** Test: 7 whole documents (86 sentences), about 20 % of each source kind.

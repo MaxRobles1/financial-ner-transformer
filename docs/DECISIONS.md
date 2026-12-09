@@ -76,8 +76,8 @@ tracking server: the deliverable is a command-line tool, and every result is a J
 in `reports/`.
 
 **D-013 · Annotation process and corpus size.** The sentences were pre-annotated with
-ChatGPT following `docs/ANNOTATION_GUIDE.md` and reviewed by the author file by file; one
-document was annotated by hand. Doubtful cases were decided by the author and recorded
+ChatGPT following `docs/ANNOTATION_GUIDE.md` and reviewed by the author file by file.
+Doubtful cases were decided by the author and recorded
 as criteria (25, listed in `data/manifest.json`). The corpus was extended from 328 to 407
 sentences with seven more documents before the test set was opened. — Annotating 400
 sentences entirely by hand did not fit the schedule. Pre-annotation followed by review is
