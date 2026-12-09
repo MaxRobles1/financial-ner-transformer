@@ -204,6 +204,44 @@ maps point at evidence the model uses. But in three cases out of four the label 
 their removal, so the maps are a partial view of the decision, not a full explanation.
 Maps of individual sentences are kept private because they quote the corpus.
 
+### The same analysis on BETO
+
+The project's extra point: repeat the analysis on the pre-trained model and compare.
+`scripts/beto_attention_analysis.py` runs the same measurements on frozen BETO (12 layers
+× 12 heads) over the same test sentences, and the erasure test scores the saved probe.
+Before measuring, it checks that the probe reproduces the saved test predictions (it
+matches on every word). BETO gets one more category, [SEP], because Clark et al. found
+many BERT heads park their attention there. The project mentions BertViz, whose view is
+interactive and needs a notebook; the figures here draw the same weights with matplotlib
+(per-sentence maps stay private, as above).
+
+![BETO: average attention mass per head](reports/figures/beto_head_profile.png)
+
+| | Mini-Transformer (4 × 4 heads) | Frozen BETO (12 × 12 heads) |
+|---|---|---|
+| Strongest previous-token head | 0.02 | 0.97 (L4H9); 5 heads above 0.5 |
+| Strongest next-token head | 0.02 | 0.97 (L6H8); 4 heads above 0.5 |
+| Heads with more than 0.5 on [SEP] | (no [SEP]) | 27 of 144, all in layers 9-12 |
+| Strongest head on digit tokens | 0.15 (L4H1) | 0.05 (L1H6) |
+| TASA → "%", best head (non-entity tokens) | 0.73 (0.01), L4H1 | 0.37 (0.06), L7H6 |
+| Erasure: label changes, top 3 vs random | 24 % vs 3 % (212 words) | 42 % vs 4 % (288 words) |
+| Erasure: probability drop, top 3 vs random | 0.20 vs 0.01 | 0.41 vs 0.04 |
+| Top 3 hurt more than random | 72 % of cases | 85 % of cases |
+
+- **BETO has the heads Clark et al. describe; the mini-Transformer has none of them.**
+  Its previous- and next-token heads are almost exact diagonals, and many late heads put
+  most of their attention on [SEP], which Clark et al. read as a "no-op". These patterns
+  come from pre-training on a large corpus, not from this task.
+- **The mini-Transformer spends its few heads on task cues instead.** Its strongest heads
+  look at digits and at "%", which is what a small model trained only on these sentences
+  can pick up. BETO also has heads where TASA pieces look at "%", but weaker (0.37 against
+  0.73) and spread over several heads. Tokens differ (BPE against WordPiece, which splits
+  "6.88" into "6", ".", "88"), so the digit numbers are only roughly comparable.
+- **BETO's attention passes the erasure test more clearly.** Hiding its three most
+  attended pieces changes 42 % of the probe's labels against 4 % for random pieces. Its
+  attention points at evidence the probe depends on more often than the mini-Transformer's
+  does, but in more than half of the cases the label still survives.
+
 ## Limitations
 
 - **One annotator, with tool pre-annotation.** Labels were pre-annotated with ChatGPT and
@@ -228,8 +266,9 @@ Maps of individual sentences are kept private because they quote the corpus.
 ```
 src/finner/        library: pre-tokenizer, corpus loading, splits, tokenizers, model,
                    training, evaluation, BETO probe, rule baseline, attention analysis
+                   (own model and BETO)
 scripts/           collect_texts, validate_data, run_experiments, final_eval,
-                   attention_analysis, check_no_corpus_text
+                   attention_analysis, beto_attention_analysis, check_no_corpus_text
 configs/           experiment definitions (each changes one thing against `base`)
 data/              sources.csv and manifest.json are public; raw and annotated texts are not
 models/            trained mini-Transformer and BETO probe used by inference.py
@@ -245,6 +284,7 @@ uv run python scripts/validate_data.py --write-manifest   # check the annotation
 uv run python scripts/run_experiments.py --learning-curve # cross-validation (dev documents only)
 uv run python scripts/final_eval.py                       # test set, runs once
 uv run python scripts/attention_analysis.py               # head profile and erasure test
+uv run python scripts/beto_attention_analysis.py          # the same analysis on BETO
 uv run python scripts/plot_results.py                     # learning curve and test figures
 uv run ruff check . && uv run pytest                      # quality checks (also run in CI)
 ```

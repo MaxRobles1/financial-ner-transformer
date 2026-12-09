@@ -89,3 +89,13 @@ limitations).
 F1 among the mini-Transformer experiments (`bigger`) is the one trained on all
 development documents and evaluated on the test set; BETO's C is chosen on the same
 inner validation split. — Choosing on the test set would make its score optimistic.
+
+**D-015 · Attention analysis of BETO.** The measurements of the mini-Transformer are
+repeated on frozen BETO over the same test sentences, with [SEP] as an extra category.
+In the erasure test neither [CLS] nor [SEP] is ever hidden, and the probe's predictions
+are checked against the saved test predictions before measuring. Weights are drawn with
+matplotlib rather than BertViz. — Clark et al. found many BERT heads attending to [SEP]
+as a no-op, so mixing it into "next" would hide that pattern; hiding [SEP] would test the
+input format rather than the evidence. BertViz's view is interactive and needs a
+notebook, while the figures here go into the report. The probe is not retrained and the
+test scores are not recomputed (D-014).
