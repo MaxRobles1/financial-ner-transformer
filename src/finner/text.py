@@ -4,11 +4,14 @@
 these word-level tokens, whatever subword tokenizer they use internally. Numbers keep their
 internal separators ("7.50", "12,000"), words are runs of letters, and every other visible
 character ("%", "$", ",", "(") is a token of its own, so "7.50%" becomes "7.50" + "%".
+Invisible format characters (zero-width spaces, soft hyphens) are not tokens: web text
+carries them, and subword tokenizers such as BETO's drop them.
 """
 
 from __future__ import annotations
 
 import re
+import unicodedata
 from dataclasses import dataclass
 
 _TOKEN_RE = re.compile(r"\d+(?:[.,]\d+)*|[^\W\d_]+|\S")
@@ -32,7 +35,11 @@ class Token:
 
 def pretokenize(text: str) -> list[Token]:
     """Split a sentence into word-level tokens with character offsets."""
-    return [Token(m.group(), m.start(), m.end()) for m in _TOKEN_RE.finditer(text)]
+    return [
+        Token(m.group(), m.start(), m.end())
+        for m in _TOKEN_RE.finditer(text)
+        if any(unicodedata.category(c) != "Cf" for c in m.group())
+    ]
 
 
 def _ends_with_abbreviation(sentence: str) -> bool:

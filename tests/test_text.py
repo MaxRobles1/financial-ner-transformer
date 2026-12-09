@@ -28,6 +28,12 @@ def test_pretokenize_keeps_offsets() -> None:
     assert all(text[t.start : t.end] == t.text for t in tokens)
 
 
+def test_pretokenize_skips_invisible_characters() -> None:
+    tokens = [t.text for t in pretokenize("La CNBV\u200b publicó\u00ad datos.")]
+
+    assert tokens == ["La", "CNBV", "publicó", "datos", "."]
+
+
 def test_split_sentences_respects_abbreviations() -> None:
     text = "El H. Congreso aprobó el techo. Hacienda colocó bonos. La tasa quedó en 6.25%."
 
