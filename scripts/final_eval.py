@@ -32,8 +32,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def best_cv_config() -> str:
+    """The mini-Transformer configuration with the best cross-validation micro F1."""
     summary = json.loads((ROOT / "reports" / "cv_results.json").read_text())["summary"]
-    own = {k: v for k, v in summary.items() if k != "beto_probe"}
+    configs = yaml.safe_load((ROOT / "configs" / "experiments.yaml").read_text())
+    own = {k: v for k, v in summary.items() if k in configs}  # not the rules or BETO rows
     return max(own, key=lambda k: own[k]["micro_f1_mean"])
 
 
