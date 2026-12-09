@@ -82,7 +82,12 @@ uv run python inference.py noticia.txt                 # mini-Transformer (defau
 uv run python inference.py noticia.txt --model beto    # frozen BETO + logistic regression
 uv run python inference.py noticia.txt --model both    # both, side by side
 uv run python inference.py noticia.txt --json          # machine-readable output
+uv run python inference.py --text "Banxico subió la tasa a 7.25%."   # inline text
+uv run python inference.py --interactive --model both  # type sentences one by one
 ```
+
+Interactive mode loads the models once and tags each line as it is entered (Ctrl-D or
+Ctrl-C to quit), which suits a live demo with sentences supplied on the spot.
 
 The CLI splits the text into sentences, tags every word and prints one entity per line:
 type, text and sentence number. It reads BETO from the local Hugging Face cache, so the
