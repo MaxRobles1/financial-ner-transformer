@@ -21,9 +21,36 @@ import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from finner.data import ENTITY_TYPES, is_annotated, load_corpus
+from finner.data import ENTITY_TYPES, AnnotationError, is_annotated, load_corpus, parse_markup
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def _normalize(text: str) -> str:
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def edited_sentences(annotated_dir: Path, raw_dir: Path) -> list[tuple[str, int]]:
+    """(file, line) of sentences whose text, markup removed, is not in the source text.
+
+    Annotation must never change the words; this catches accidental keystrokes.
+    """
+    edited = []
+    for path in sorted(annotated_dir.glob("*.txt")):
+        source = raw_dir / path.name
+        if not source.exists():
+            continue
+        raw = _normalize(source.read_text(encoding="utf-8"))
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
+            if not line.strip() or line.lstrip().startswith("#"):
+                continue
+            try:
+                text = parse_markup(line.strip())[0]
+            except AnnotationError:
+                continue  # already reported as malformed markup
+            if _normalize(text) not in raw:
+                edited.append((path.name, number))
+    return edited
 
 
 def main() -> None:
@@ -34,6 +61,8 @@ def main() -> None:
     documents, issues = load_corpus(ROOT / "data" / "annotated")
     for issue in issues:
         print(f"ERROR {Path(issue.path).name}:{issue.line}: {issue.message}")
+    for name, line in edited_sentences(ROOT / "data" / "annotated", ROOT / "data" / "raw"):
+        print(f"ERROR {name}:{line}: text differs from the source (a word was edited)")
 
     annotated = [d for d in documents if is_annotated(d)]
     sentences = [s for d in annotated for s in d.sentences]
