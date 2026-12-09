@@ -1,0 +1,501 @@
+{
+  "documents": [
+    {
+      "doc_id": "cnbv-c48-2022",
+      "outlet": "CNBV",
+      "kind": "institutional",
+      "date": "2022",
+      "url": "https://www.gob.mx/cnbv/prensa/comunicado-no-48-informacion-del-sector-de-banca-multiple-al-cierre-de-mayo-de-2022",
+      "sentences": 9,
+      "entities": {
+        "MONTO": 6,
+        "TASA": 11,
+        "INSTR": 1
+      }
+    },
+    {
+      "doc_id": "cnbv-c57-2022",
+      "outlet": "CNBV",
+      "kind": "institutional",
+      "date": "2022-08-04",
+      "url": "https://www.gob.mx/cnbv/prensa/comunicado-no-57-informacion-del-sector-de-banca-multiple-al-cierre-de-junio-de-2022",
+      "sentences": 13,
+      "entities": {
+        "MONTO": 6,
+        "TASA": 11,
+        "INSTR": 1
+      }
+    },
+    {
+      "doc_id": "cnbv-c77-2022",
+      "outlet": "CNBV",
+      "kind": "institutional",
+      "date": "2022",
+      "url": "https://www.gob.mx/cnbv/prensa/comunicado-no-77-informacion-del-sector-de-banca-multiple-al-cierre-de-agosto-de-2022",
+      "sentences": 10,
+      "entities": {
+        "MONTO": 6,
+        "TASA": 12,
+        "INSTR": 1
+      }
+    },
+    {
+      "doc_id": "elfin-banxico-2025-12-19",
+      "outlet": "El Financiero",
+      "kind": "press",
+      "date": "2025-12-19",
+      "url": "https://www.elfinanciero.com.mx/economia/2025/12/19/banxico-recorta-tasa-de-interes-y-anticipa-cautela-para-2026/",
+      "sentences": 14,
+      "entities": {
+        "ENTIDAD": 9,
+        "TASA": 5
+      }
+    },
+    {
+      "doc_id": "elfin-banxico-2026-02-05",
+      "outlet": "El Financiero",
+      "kind": "press",
+      "date": "2026-02-05",
+      "url": "https://www.elfinanciero.com.mx/economia/2026/02/05/tasa-de-interes-de-banxico-como-quedo-hoy-5-de-febrero-de-2026/",
+      "sentences": 13,
+      "entities": {
+        "ENTIDAD": 13,
+        "TASA": 5
+      }
+    },
+    {
+      "doc_id": "elfin-banxico-2026-03-26",
+      "outlet": "El Financiero",
+      "kind": "press",
+      "date": "2026-03-26",
+      "url": "https://www.elfinanciero.com.mx/economia/2026/03/26/decision-dividida-en-el-banxico-por-tasa-de-interes-en-cuanto-quedo-hoy/",
+      "sentences": 13,
+      "entities": {
+        "TASA": 6,
+        "ENTIDAD": 12,
+        "MONTO": 1
+      }
+    },
+    {
+      "doc_id": "elfin-banxico-2026-04-28",
+      "outlet": "El Financiero",
+      "kind": "press",
+      "date": "2026-04-28",
+      "url": "https://www.elfinanciero.com.mx/economia/2026/04/28/banxico-valorara-hacer-ultimo-recorte-a-tasa-de-interes-de-2026-en-reunion-de-mayo/",
+      "sentences": 9,
+      "entities": {
+        "TASA": 4,
+        "ENTIDAD": 4
+      }
+    },
+    {
+      "doc_id": "elfin-banxico-2026-05-07",
+      "outlet": "El Financiero",
+      "kind": "press",
+      "date": "2026-05-07",
+      "url": "https://www.elfinanciero.com.mx/economia/2026/05/07/banxico-decision-tasa-de-interes-hoy-7-de-mayo-en-cuanto-quedo/",
+      "sentences": 13,
+      "entities": {
+        "ENTIDAD": 11,
+        "TASA": 5
+      }
+    },
+    {
+      "doc_id": "elfin-banxico-2026-05-08",
+      "outlet": "El Financiero",
+      "kind": "press",
+      "date": "2026-05-08",
+      "url": "https://www.elfinanciero.com.mx/economia/2026/05/08/banxico-concluye-ciclo-de-recortes-a-la-tasa-de-referencia-queda-en-65-por-ciento/",
+      "sentences": 14,
+      "entities": {
+        "ENTIDAD": 12,
+        "TASA": 2,
+        "PLAZO": 1
+      }
+    },
+    {
+      "doc_id": "elfin-banxico-2026-06-26",
+      "outlet": "El Financiero",
+      "kind": "press",
+      "date": "2026-06-26",
+      "url": "https://www.elfinanciero.com.mx/economia/2026/06/26/banxico-inicia-pausa-prolongada-en-tasa-de-interes-la-deja-en-65-por-ciento/",
+      "sentences": 14,
+      "entities": {
+        "ENTIDAD": 13,
+        "TASA": 3,
+        "PLAZO": 1
+      }
+    },
+    {
+      "doc_id": "elfin-banxico-2026-08-06",
+      "outlet": "El Financiero",
+      "kind": "press",
+      "date": "2026-08-06",
+      "url": "https://www.elfinanciero.com.mx/economia/2026/08/06/tasa-de-interes-del-banxico-en-que-nivel-quedo-hoy-6-de-agosto-de-2026/",
+      "sentences": 13,
+      "entities": {
+        "ENTIDAD": 7,
+        "TASA": 6
+      }
+    },
+    {
+      "doc_id": "elfin-banxico-2026-11-06",
+      "outlet": "El Financiero",
+      "kind": "press",
+      "date": "2026-11-06",
+      "url": "https://www.elfinanciero.com.mx/economia/2026/11/06/contra-todo-pronostico-banxico-recorta-tasa-de-interes-a-625-y-adelanta-larga-permanencia/",
+      "sentences": 14,
+      "entities": {
+        "ENTIDAD": 14,
+        "TASA": 5
+      }
+    },
+    {
+      "doc_id": "elfin-minutas-2026-11-19",
+      "outlet": "El Financiero",
+      "kind": "press",
+      "date": "2026-11-19",
+      "url": "https://www.elfinanciero.com.mx/economia/2026/11/19/banxico-ajustara-sus-decisiones-por-diferencial-de-tasas-con-la-fed-esto-dijeron-las-minutas/",
+      "sentences": 14,
+      "entities": {
+        "ENTIDAD": 10,
+        "TASA": 6
+      }
+    },
+    {
+      "doc_id": "elfin-peso-2026-11-05",
+      "outlet": "El Financiero",
+      "kind": "press",
+      "date": "2026-11-05",
+      "url": "https://www.elfinanciero.com.mx/economia/2026/11/05/le-llueve-sobre-mojado-al-peso-por-que-el-recorte-de-banxico-es-pesima-noticia-para-el-tipo-de-cambio/",
+      "sentences": 13,
+      "entities": {
+        "ENTIDAD": 10,
+        "MONTO": 2,
+        "TASA": 7
+      }
+    },
+    {
+      "doc_id": "exp-adventus-2026-09-24",
+      "outlet": "Expansión",
+      "kind": "press",
+      "date": "2026-09-24",
+      "url": "https://expansion.mx/mercados/2026/09/24/bmv-estrenara-emisiones-simplificadas-adventus-560-millones",
+      "sentences": 14,
+      "entities": {
+        "ENTIDAD": 9,
+        "MONTO": 3,
+        "INSTR": 4,
+        "PLAZO": 2,
+        "TASA": 1
+      }
+    },
+    {
+      "doc_id": "exp-bonorosa-2026-12-08",
+      "outlet": "Expansión",
+      "kind": "press",
+      "date": "2026-12-08",
+      "url": "https://politica.expansion.mx/cdmx/2026/12/08/cdmx-bono-rosa-dos-lineas-cablebus-movilidad-genero",
+      "sentences": 13,
+      "entities": {
+        "ENTIDAD": 8,
+        "INSTR": 6,
+        "MONTO": 3,
+        "PLAZO": 1,
+        "TASA": 2
+      }
+    },
+    {
+      "doc_id": "exp-cetes-2026-01-20",
+      "outlet": "Expansión",
+      "kind": "press",
+      "date": "2026-01-20",
+      "url": "https://expansion.mx/economia/2026/01/20/cetes-se-niegan-a-dar-menores-rendimientos",
+      "sentences": 9,
+      "entities": {
+        "INSTR": 8,
+        "TASA": 10,
+        "ENTIDAD": 2,
+        "PLAZO": 5
+      }
+    },
+    {
+      "doc_id": "exp-cetes-2026-02-10",
+      "outlet": "Expansión",
+      "kind": "press",
+      "date": "2026-02-10",
+      "url": "https://expansion.mx/economia/2026/02/10/subasta-cetes-hoy-10-de-febrero",
+      "sentences": 14,
+      "entities": {
+        "INSTR": 14,
+        "ENTIDAD": 4,
+        "TASA": 11,
+        "PLAZO": 6,
+        "MONTO": 2
+      }
+    },
+    {
+      "doc_id": "exp-cetes-2026-03-06",
+      "outlet": "Expansión",
+      "kind": "press",
+      "date": "2026-03-06",
+      "url": "https://expansion.mx/finanzas-personales/2026/03/06/que-pasara-con-cetes-tras-pausa-de-banxico-recorte-tasas",
+      "sentences": 14,
+      "entities": {
+        "INSTR": 3,
+        "ENTIDAD": 4,
+        "TASA": 10,
+        "PLAZO": 8
+      }
+    },
+    {
+      "doc_id": "exp-cetes-2026-03-17",
+      "outlet": "Expansión",
+      "kind": "press",
+      "date": "2026-03-17",
+      "url": "https://expansion.mx/economia/2026/03/17/rendimientos-cetes-dejan-de-caer-plazos-con-ganancias",
+      "sentences": 11,
+      "entities": {
+        "INSTR": 10,
+        "TASA": 12,
+        "ENTIDAD": 2,
+        "PLAZO": 7
+      }
+    },
+    {
+      "doc_id": "exp-cetes-2026-03-26",
+      "outlet": "Expansión",
+      "kind": "press",
+      "date": "2026-03-26",
+      "url": "https://expansion.mx/finanzas-personales/2026/03/26/cetes-plazo-que-ofrece-mayor-rendimiento-cuanto-deja-dinero",
+      "sentences": 14,
+      "entities": {
+        "INSTR": 6,
+        "PLAZO": 7,
+        "TASA": 7,
+        "MONTO": 2
+      }
+    },
+    {
+      "doc_id": "exp-cetes-2026-05-13",
+      "outlet": "Expansión",
+      "kind": "press",
+      "date": "2026-05-13",
+      "url": "https://expansion.mx/economia/2026/05/13/cetes-a-28-dias-toman-respiro-y-elevan-su-rendimiento",
+      "sentences": 12,
+      "entities": {
+        "INSTR": 11,
+        "ENTIDAD": 2,
+        "TASA": 12,
+        "PLAZO": 6
+      }
+    },
+    {
+      "doc_id": "exp-cetes-2026-09-01",
+      "outlet": "Expansión",
+      "kind": "press",
+      "date": "2026-09-01",
+      "url": "https://expansion.mx/finanzas-personales/2026/09/01/que-plazo-de-cetes-paga-mas-tasas-1-3-6-12-meses",
+      "sentences": 14,
+      "entities": {
+        "INSTR": 5,
+        "ENTIDAD": 3,
+        "PLAZO": 9,
+        "TASA": 5,
+        "MONTO": 1
+      }
+    },
+    {
+      "doc_id": "exp-cetes-2026-09-08",
+      "outlet": "Expansión",
+      "kind": "press",
+      "date": "2026-09-08",
+      "url": "https://expansion.mx/finanzas-personales/2026/09/08/cetes-plazo-duplica-inflacion",
+      "sentences": 14,
+      "entities": {
+        "ENTIDAD": 2,
+        "INSTR": 4,
+        "PLAZO": 7,
+        "TASA": 6,
+        "MONTO": 1
+      }
+    },
+    {
+      "doc_id": "exp-fira-2026-10-20",
+      "outlet": "Expansión",
+      "kind": "press",
+      "date": "2026-10-20",
+      "url": "https://esg.expansion.mx/finanzas-sostenibles/2026/10/20/fira-lleva-la-biodiversidad-al-mercado-de-deuda-de-la-bmv",
+      "sentences": 14,
+      "entities": {
+        "ENTIDAD": 16,
+        "MONTO": 5,
+        "PLAZO": 2,
+        "INSTR": 4,
+        "TASA": 1
+      }
+    },
+    {
+      "doc_id": "exp-pemex-2026-01-16",
+      "outlet": "Expansión",
+      "kind": "press",
+      "date": "2026-01-16",
+      "url": "https://expansion.mx/mercados/2026/01/16/pemex-vuelve-bolsa-mexicana-de-valores",
+      "sentences": 8,
+      "entities": {
+        "ENTIDAD": 9,
+        "MONTO": 3,
+        "INSTR": 2,
+        "PLAZO": 2
+      }
+    },
+    {
+      "doc_id": "exp-pemex-2026-02-12",
+      "outlet": "Expansión",
+      "kind": "press",
+      "date": "2026-02-12",
+      "url": "https://expansion.mx/empresas/2026/02/12/pemex-vuelve-a-emitir-bonos-en-la-bmv-por-31-500-millones-de-pesos",
+      "sentences": 10,
+      "entities": {
+        "ENTIDAD": 14,
+        "INSTR": 7,
+        "MONTO": 4,
+        "PLAZO": 2,
+        "TASA": 1
+      }
+    },
+    {
+      "doc_id": "forbes-banxico-2026-11",
+      "outlet": "Forbes México",
+      "kind": "press",
+      "date": "2026-11",
+      "url": "https://forbes.com.mx/banxico-se-divide-y-recorta-tasa-de-interes-a-6-25/",
+      "sentences": 8,
+      "entities": {
+        "ENTIDAD": 5,
+        "TASA": 3
+      }
+    },
+    {
+      "doc_id": "shcp-c06-2026",
+      "outlet": "SHCP",
+      "kind": "institutional",
+      "date": "2026-01",
+      "url": "https://www.gob.mx/shcp/prensa/comunicado-no-6-hacienda-realiza-su-primera-colocacion-de-bondes-g-del-ano-en-el-mercado-local-de-deuda",
+      "sentences": 5,
+      "entities": {
+        "INSTR": 2,
+        "MONTO": 5,
+        "PLAZO": 4,
+        "TASA": 3
+      }
+    },
+    {
+      "doc_id": "shcp-c16-2026",
+      "outlet": "SHCP",
+      "kind": "institutional",
+      "date": "2026-02-19",
+      "url": "https://www.gob.mx/shcp/prensa/comunicado-no-16-hacienda-realiza-la-primera-colocacion-simultanea-de-bonos-sostenibles-bondes-g-y-bono-s-de-2026",
+      "sentences": 8,
+      "entities": {
+        "INSTR": 3,
+        "ENTIDAD": 2,
+        "MONTO": 1
+      }
+    },
+    {
+      "doc_id": "shcp-c37-2026",
+      "outlet": "SHCP",
+      "kind": "institutional",
+      "date": "2026-05-14",
+      "url": "https://www.gob.mx/shcp/prensa/comunicado-no-37-hacienda-celebra-la-segunda-subasta-simultanea-de-bondes-g-y-bono-s-de-2026",
+      "sentences": 9,
+      "entities": {
+        "INSTR": 4,
+        "ENTIDAD": 3,
+        "TASA": 6,
+        "MONTO": 1
+      }
+    },
+    {
+      "doc_id": "shcp-c51-2026",
+      "outlet": "SHCP",
+      "kind": "institutional",
+      "date": "2026-06-07",
+      "url": "https://www.gob.mx/shcp/prensa/comunicado-no-51",
+      "sentences": 14,
+      "entities": {
+        "ENTIDAD": 3,
+        "MONTO": 3,
+        "TASA": 5
+      }
+    },
+    {
+      "doc_id": "shcp-c67-2026",
+      "outlet": "SHCP",
+      "kind": "institutional",
+      "date": "2026",
+      "url": "https://www.gob.mx/shcp/prensa/comunicado-no-67",
+      "sentences": 14,
+      "entities": {
+        "ENTIDAD": 2,
+        "TASA": 4,
+        "PLAZO": 3,
+        "INSTR": 1
+      }
+    },
+    {
+      "doc_id": "shcp-c75-2026",
+      "outlet": "SHCP",
+      "kind": "institutional",
+      "date": "2026-09-25",
+      "url": "https://www.gob.mx/shcp/prensa/comunicado-no-75-programa-de-subastas-de-valores-gubernamentales-cuarto-trimestre-de-2026",
+      "sentences": 12,
+      "entities": {
+        "ENTIDAD": 9,
+        "INSTR": 5,
+        "MONTO": 2
+      }
+    }
+  ],
+  "totals": {
+    "documents": 34,
+    "sentences": 407,
+    "tokens": 12802,
+    "entities": {
+      "ENTIDAD": 214,
+      "INSTR": 102,
+      "MONTO": 57,
+      "TASA": 187,
+      "PLAZO": 73
+    }
+  },
+  "annotation_sha256": "34a9a085b5c2512df5e4d8c57f02b0707152bc559a5415450fa98cf20640b47c",
+  "doubtful_cases": [
+    "marqué el Índice de Morosidad como INSTR por ser un índice financiero, aunque no es un índice de mercado.",
+    "marqué el Índice de Morosidad como INSTR por ser un índice financiero, aunque no es un índice de mercado.",
+    "marqué Junta de Gobierno como ENTIDAD porque hace referencia al órgano de Banxico.",
+    "marqué la cantidad en pesos como MONTO, aunque corresponde a un tipo de cambio.",
+    "marqué Gobierno de Sheinbaum como ENTIDAD porque hace referencia a una administración gubernamental específica.",
+    "\"hace X años\" queda como O porque indica cuándo ocurrió algo, no un plazo; \"a X años\" sí es PLAZO.",
+    "marqué Junta como ENTIDAD porque se utiliza como nombre abreviado de la Junta de Gobierno.",
+    "\"X meses antes que\" queda como O porque indica cuándo ocurrió algo, no un plazo (mismo criterio que \"hace X años\").",
+    "marqué las cantidades en pesos como MONTO, aunque corresponden a valores del tipo de cambio.",
+    "marqué 0.03 unidades como TASA porque expresa una variación del rendimiento.",
+    "listas de plazos, solo marqué el que lleva unidad.",
+    "listas de plazos, solo marqué los que llevan unidad.",
+    "marqué 0.06 unidades como TASA porque expresa una variación del rendimiento.",
+    "listas de plazos, solo marqué el que lleva unidad.",
+    "listas de plazos, solo marqué el que lleva unidad.",
+    "listas de plazos, solo marqué los que llevan unidad.",
+    "dejé CetesDirecto sin marcar porque es una plataforma y no una organización ni un instrumento financiero.",
+    "listas de plazos, solo marqué el que lleva unidad.",
+    "marqué las iniciativas y programas de cooperación como ENTIDAD porque participan institucionalmente en la operación.",
+    "listas de plazos, solo marqué el que lleva unidad.",
+    "listas de plazos, solo marqué el que lleva unidad.",
+    "marqué siete años como PLAZO porque expresa la duración de la ausencia del mercado de deuda.",
+    "listas de plazos, solo marqué el que lleva unidad.",
+    "marqué instrumentos financieros derivados como INSTR porque corresponde a una clase de instrumentos financieros.",
+    "marqué ambos extremos del rango como MONTO porque comparten la escala y la moneda."
+  ]
+}

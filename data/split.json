@@ -1,0 +1,40 @@
+{
+  "dev": [
+    "cnbv-c77-2022",
+    "shcp-c67-2026",
+    "cnbv-c48-2022",
+    "shcp-c75-2026",
+    "cnbv-c57-2022",
+    "shcp-c06-2026",
+    "shcp-c37-2026",
+    "elfin-banxico-2026-03-26",
+    "elfin-peso-2026-11-05",
+    "exp-cetes-2026-01-20",
+    "exp-cetes-2026-03-06",
+    "elfin-banxico-2025-12-19",
+    "exp-cetes-2026-09-08",
+    "exp-pemex-2026-01-16",
+    "exp-adventus-2026-09-24",
+    "elfin-banxico-2026-02-05",
+    "exp-cetes-2026-09-01",
+    "elfin-banxico-2026-08-06",
+    "elfin-banxico-2026-05-07",
+    "exp-cetes-2026-03-17",
+    "exp-fira-2026-10-20",
+    "elfin-banxico-2026-04-28",
+    "elfin-banxico-2026-05-08",
+    "exp-cetes-2026-03-26",
+    "exp-bonorosa-2026-12-08",
+    "elfin-minutas-2026-11-19",
+    "forbes-banxico-2026-11"
+  ],
+  "test": [
+    "shcp-c16-2026",
+    "shcp-c51-2026",
+    "exp-cetes-2026-02-10",
+    "exp-pemex-2026-02-12",
+    "elfin-banxico-2026-06-26",
+    "elfin-banxico-2026-11-06",
+    "exp-cetes-2026-05-13"
+  ]
+}
